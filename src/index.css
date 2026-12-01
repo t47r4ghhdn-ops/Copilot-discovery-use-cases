@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Uni Systems theme tokens (space-separated RGB). Screen uses the dark corporate theme;
+ * print switches to a light theme so reports are readable on paper.
+ * Charcoal is semantic: 50 = subtle surface, 900 = primary text.
+ */
+:root {
+  color-scheme: dark;
+  --page: 22 20 28;
+  --surface: 34 31 41;
+  --field: 47 42 55;
+
+  --charcoal-50: 40 36 48;
+  --charcoal-100: 49 45 58;
+  --charcoal-200: 66 60 77;
+  --charcoal-300: 88 81 100;
+  --charcoal-400: 133 126 145;
+  --charcoal-500: 170 164 180;
+  --charcoal-600: 198 193 206;
+  --charcoal-700: 219 215 225;
+  --charcoal-800: 234 231 238;
+  --charcoal-900: 246 244 248;
+  --charcoal-950: 255 255 255;
+
+  --brand-50: 52 45 22;
+  --brand-100: 70 59 24;
+  --brand-200: 107 90 30;
+  --brand-300: 160 133 30;
+  --brand-400: 247 214 74;
+  --brand-500: 242 197 24;
+  --brand-600: 232 186 14;
+  --brand-700: 247 214 74;
+  --brand-800: 250 226 130;
+  --brand-900: 253 238 180;
+  --brand-950: 255 248 220;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --page: 255 255 255;
+    --surface: 255 255 255;
+    --field: 255 255 255;
+
+    --charcoal-50: 246 246 247;
+    --charcoal-100: 233 234 236;
+    --charcoal-200: 210 212 216;
+    --charcoal-300: 174 178 185;
+    --charcoal-400: 132 138 148;
+    --charcoal-500: 100 106 117;
+    --charcoal-600: 77 82 91;
+    --charcoal-700: 58 62 69;
+    --charcoal-800: 38 41 46;
+    --charcoal-900: 26 28 32;
+    --charcoal-950: 15 16 19;
+
+    --brand-50: 253 248 225;
+    --brand-100: 250 239 184;
+    --brand-200: 245 224 122;
+    --brand-300: 239 205 58;
+    --brand-400: 230 184 0;
+    --brand-500: 212 169 0;
+    --brand-600: 179 143 0;
+    --brand-700: 138 109 0;
+    --brand-800: 107 85 0;
+    --brand-900: 77 61 0;
+    --brand-950: 50 40 0;
+  }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .text-emerald-300 { color: #047857 !important; }
+  .text-amber-300 { color: #b45309 !important; }
+  .text-sky-300 { color: #0369a1 !important; }
+  .text-red-400 { color: #dc2626 !important; }
+  .no-print { display: none !important; }
+  .print-break { break-before: page; }
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-page text-charcoal-900; }
+}
+
+@layer components {
+  .field-label { @apply mb-1.5 block text-sm font-semibold text-charcoal-800; }
+  .field-input {
+    @apply w-full rounded-lg border border-charcoal-200 bg-field px-3 py-2.5 text-sm text-charcoal-900
+      placeholder:text-charcoal-400 transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/25;
+  }
+}
